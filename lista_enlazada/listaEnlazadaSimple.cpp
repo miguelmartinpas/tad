@@ -1,6 +1,5 @@
 #include <iostream>
-#include <utility> // Para std::move
-#include "nodoSimple.cpp";
+#include "nodoSimple.cpp"
 
 /**
  * @brief Clase que representa una lista simplemente enlazada de enteros.

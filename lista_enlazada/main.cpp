@@ -1,6 +1,6 @@
 #include <iostream>
 #include <utility> // Para std::move
-#include "listaEnlazadaSimple.cpp";
+#include "vector.cpp"
 
 /**
  * @brief Provoca una fuga de memoria intencionada para probar LeakSanitizer.
@@ -32,6 +32,46 @@ int main() {
     l3.imprimirLista();
 
     // provocarFugaDeMemoria();
+
+    Vector v;
+    v.push_back(10);
+    v.push_back(20);
+    v.push_back(30);
+
+    std::cout << "Vector: ";
+    for (int i = 0; i < v.size(); i++) {
+        std::cout << v[i] << " ";
+    }
+    std::cout << std::endl;
+
+    v.insert(1, 15);
+    std::cout << "Tras insert(1, 15): ";
+    for (int i = 0; i < v.size(); i++) {
+        std::cout << v[i] << " ";
+    }
+    std::cout << std::endl;
+
+    v.erase(0);
+    std::cout << "Tras erase(0): ";
+    for (int i = 0; i < v.size(); i++) {
+        std::cout << v[i] << " ";
+    }
+    std::cout << std::endl;
+
+    std::cout << "front=" << v.front()
+              << " back=" << v.back()
+              << " size=" << v.size() << std::endl;
+
+    Vector copia = v;
+    copia[0] = 99;
+    std::cout << "Copia con copia[0]=99: ";
+    for (int i = 0; i < copia.size(); i++) {
+        std::cout << copia[i] << " ";
+    }
+    std::cout << std::endl;
+
+    v.clear();
+    std::cout << "Tras clear: empty=" << v.empty() << std::endl;
 
     return 0;
 }

@@ -29,6 +29,22 @@ public:
     }
 
     /**
+     * @brief Obtiene una referencia al dato almacenado en el nodo.
+     * @return Referencia al valor entero del nodo.
+     */
+    int& getDatoRef() {
+        return dato_;
+    }
+
+    /**
+     * @brief Obtiene una referencia constante al dato almacenado en el nodo.
+     * @return Referencia constante al valor entero del nodo.
+     */
+    const int& getDatoRef() const {
+        return dato_;
+    }
+
+    /**
      * @brief Modifica el dato almacenado en el nodo.
      * @param dato Nuevo valor entero.
      */
